@@ -1,0 +1,9 @@
+/* Reference: Provider Studio's 1rem outer grid margin. */
+:root{--site-margin:16px;--gap:16px}
+.page-width,.editorial-header{width:calc(100% - 2 * var(--site-margin));max-width:none;margin-inline:auto}
+.career-timeline{max-width:none}
+.question-screen{padding-inline:var(--site-margin);background-image:url('assets/city-life-highres.jpg');background-position:center 78%}
+.final-case-header{width:calc(100% - 2 * var(--site-margin));max-width:none}
+body.yangpu-case main,body.mill-case main{max-width:none}
+.wrap{width:100%;max-width:none;padding-inline:var(--site-margin)}
+@media(max-width:760px){.page-width,.editorial-header{width:calc(100% - 32px)}.question-screen{padding-inline:16px;background-position:50% 72%}.wrap{padding-inline:16px}}
