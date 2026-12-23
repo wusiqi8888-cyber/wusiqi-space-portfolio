@@ -7,15 +7,15 @@
 .gallery-filters button:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
 .gallery-status{display:flex;justify-content:space-between;gap:20px;padding:22px 0 28px;color:var(--muted);font-size:14px}.gallery-count{white-space:nowrap;font-variant-numeric:tabular-nums}
 .continuous-gallery .gallery-track{--case-width:clamp(340px,31vw,560px);--case-gap:30px;justify-content:flex-start!important;gap:var(--case-gap);scroll-padding-inline:0;padding-bottom:25px;scrollbar-width:thin}
-.continuous-gallery .gallery-track>.editorial-project{flex:0 0 var(--case-width);height:640px}
-.continuous-gallery .gallery-track>.editorial-project[hidden]{display:none!important}
+.continuous-gallery .gallery-track .editorial-project{flex:0 0 var(--case-width);height:640px}
+.continuous-gallery .gallery-track .editorial-project[hidden]{display:none!important}
 .continuous-gallery .editorial-project figure{height:300px;flex-basis:300px;overflow:hidden}
 .continuous-gallery .editorial-project img{transition:transform .55s cubic-bezier(.2,.7,.3,1)}
 .continuous-gallery .project-link:hover img{transform:scale(1.025)}
 .continuous-gallery .editorial-project h3{position:relative;padding-bottom:12px}
 .continuous-gallery .editorial-project h3:after{content:'';position:absolute;left:0;bottom:0;width:44px;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .continuous-gallery .project-link:hover h3:after,.continuous-gallery .project-link:focus-visible h3:after{transform:scaleX(1)}
-@media(max-width:760px){.gallery-filters{gap:8px 22px}.gallery-filters button{font-size:13px}.gallery-status{font-size:12px;gap:16px;padding:18px 0 24px}.continuous-gallery .gallery-track{--case-width:86%;--case-gap:20px}.continuous-gallery .gallery-track>.editorial-project{height:615px}.continuous-gallery .editorial-project figure{height:245px;flex-basis:245px}}
+@media(max-width:760px){.gallery-filters{gap:8px 22px}.gallery-filters button{font-size:13px}.gallery-status{font-size:12px;gap:16px;padding:18px 0 24px}.continuous-gallery .gallery-track{--case-width:86%;--case-gap:20px}.continuous-gallery .gallery-track .editorial-project{height:615px}.continuous-gallery .editorial-project figure{height:245px;flex-basis:245px}}
 @media(prefers-reduced-motion:reduce){.continuous-gallery img,.gallery-filters button:after,.continuous-gallery h3:after{transition:none}}
 /* A slowly travelling work wall, with a quiet reading room for each case. */
 .gallery-status .gallery-description{margin-right:auto}.gallery-cruise-toggle{border:0;border-bottom:1px solid var(--line);padding:0 0 3px;background:none;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
@@ -38,3 +38,8 @@ html.gallery-preview-open{overflow:hidden;scrollbar-gutter:stable}
 @keyframes gallery-preview-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
 @media(max-width:760px){.gallery-status{flex-wrap:wrap}.gallery-preview{width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:52px 20px 25px}.gallery-preview-layout{grid-template-columns:1fr;gap:24px}.gallery-preview-image{position:static}.gallery-preview-image figure{height:38dvh}.gallery-preview h2{font-size:27px}.gallery-preview-copy{padding:0}.gallery-preview-close{right:20px}}
 @media(prefers-reduced-motion:reduce){.gallery-preview[open]{animation:none}.continuous-gallery .editorial-project{transition:none;transform:none!important}}
+
+.gallery-belt{display:flex;flex:0 0 100%;width:100%;min-width:0;gap:var(--case-gap,30px);align-items:stretch;transform:translate3d(0,0,0)}
+.gallery-cruise-enabled .gallery-belt{will-change:transform;backface-visibility:hidden}
+.continuous-gallery .gallery-track:has(.gallery-belt){display:block!important}
+@media(hover:hover){.continuous-gallery .gallery-track:has(.project-link:hover) .editorial-project:not(:hover){opacity:.58}}
