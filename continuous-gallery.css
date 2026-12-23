@@ -17,3 +17,24 @@
 .continuous-gallery .project-link:hover h3:after,.continuous-gallery .project-link:focus-visible h3:after{transform:scaleX(1)}
 @media(max-width:760px){.gallery-filters{gap:8px 22px}.gallery-filters button{font-size:13px}.gallery-status{font-size:12px;gap:16px;padding:18px 0 24px}.continuous-gallery .gallery-track{--case-width:86%;--case-gap:20px}.continuous-gallery .gallery-track>.editorial-project{height:615px}.continuous-gallery .editorial-project figure{height:245px;flex-basis:245px}}
 @media(prefers-reduced-motion:reduce){.continuous-gallery img,.gallery-filters button:after,.continuous-gallery h3:after{transition:none}}
+/* A slowly travelling work wall, with a quiet reading room for each case. */
+.gallery-status .gallery-description{margin-right:auto}.gallery-cruise-toggle{border:0;border-bottom:1px solid var(--line);padding:0 0 3px;background:none;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
+.gallery-cruise-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.gallery-track.gallery-cruise-enabled{scroll-snap-type:none!important;scroll-behavior:auto!important}
+.continuous-gallery .editorial-project{transition:opacity .3s,transform .35s}
+@media(hover:hover){.continuous-gallery .gallery-track:has(.project-link:hover)>.editorial-project:not(:hover){opacity:.58}.continuous-gallery .editorial-project:hover{transform:translateY(-5px)}.continuous-gallery .gallery-track{padding-top:7px}}
+html.gallery-preview-open{overflow:hidden;scrollbar-gutter:stable}
+.gallery-preview{position:fixed;inset:0;width:min(1400px,calc(100vw - 64px));max-width:none;max-height:calc(100dvh - 64px);padding:56px 32px 32px;border:1px solid var(--line,#c6c9bd);background:var(--paper,#f5f3ed);color:var(--ink,#252d27);overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 100px #0002}
+.gallery-preview::backdrop{background:#202920a6;backdrop-filter:blur(7px)}
+.gallery-preview[open]{animation:gallery-preview-in .3s ease-out}
+.gallery-preview-close{position:absolute;top:15px;right:24px;display:flex;align-items:center;gap:14px;border:0;background:none;color:inherit;font:14px var(--sans);cursor:pointer;padding:4px 0}.gallery-preview-close span{font:28px/1 var(--sans)}
+.gallery-preview-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:45px;align-items:start}
+.gallery-preview-image{position:sticky;top:0}.gallery-preview-image figure{margin:0;height:min(65vh,650px);display:flex;align-items:center;justify-content:center}
+.gallery-preview-image img{display:block;width:100%;height:100%;object-fit:contain!important;transform:none!important}
+.gallery-preview-image .fm-cover-pair,.gallery-preview-image .designer-card-cover{height:100%;width:100%}
+.gallery-preview-copy{padding:10px 0 20px}.gallery-preview-type{font-size:13px;color:var(--muted);margin:0 0 20px}.gallery-preview h2{font:400 clamp(28px,3vw,44px)/1.55 var(--serif);margin:0 0 24px}.gallery-preview-judgment{font-size:16px;line-height:2;color:var(--muted);margin:0}
+.gallery-preview-scope{border-top:1px solid var(--line);margin-top:30px;padding-top:23px}.gallery-preview h3{font:400 15px/1.7 var(--sans);margin:0 0 16px}.gallery-preview-scope p{font:14px/1.95 var(--sans);margin:0 0 15px;color:var(--muted)}
+.gallery-preview-link{display:inline-block;margin-top:24px;padding-bottom:7px;border-bottom:1px solid var(--ink);font-size:14px}.gallery-preview-link span{margin-left:24px}
+@keyframes gallery-preview-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+@media(max-width:760px){.gallery-status{flex-wrap:wrap}.gallery-preview{width:calc(100vw - 24px);max-height:calc(100dvh - 24px);padding:52px 20px 25px}.gallery-preview-layout{grid-template-columns:1fr;gap:24px}.gallery-preview-image{position:static}.gallery-preview-image figure{height:38dvh}.gallery-preview h2{font-size:27px}.gallery-preview-copy{padding:0}.gallery-preview-close{right:20px}}
+@media(prefers-reduced-motion:reduce){.gallery-preview[open]{animation:none}.continuous-gallery .editorial-project{transition:none;transform:none!important}}
