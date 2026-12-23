@@ -18,8 +18,7 @@
 @media(max-width:760px){.gallery-filters{gap:8px 22px}.gallery-filters button{font-size:13px}.gallery-status{font-size:12px;gap:16px;padding:18px 0 24px}.continuous-gallery .gallery-track{--case-width:86%;--case-gap:20px}.continuous-gallery .gallery-track .editorial-project{height:615px}.continuous-gallery .editorial-project figure{height:245px;flex-basis:245px}}
 @media(prefers-reduced-motion:reduce){.continuous-gallery img,.gallery-filters button:after,.continuous-gallery h3:after{transition:none}}
 /* A slowly travelling work wall, with a quiet reading room for each case. */
-.gallery-status .gallery-description{margin-right:auto}.gallery-cruise-toggle{border:0;border-bottom:1px solid var(--line);padding:0 0 3px;background:none;color:var(--muted);font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}
-.gallery-cruise-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.gallery-status .gallery-description{margin-right:auto}
 .gallery-track.gallery-cruise-enabled{scroll-snap-type:none!important;scroll-behavior:auto!important}
 .continuous-gallery .editorial-project{transition:opacity .3s,transform .35s}
 @media(hover:hover){.continuous-gallery .gallery-track:has(.project-link:hover)>.editorial-project:not(:hover){opacity:.58}.continuous-gallery .editorial-project:hover{transform:translateY(-5px)}.continuous-gallery .gallery-track{padding-top:7px}}
