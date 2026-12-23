@@ -12,7 +12,7 @@ function available(){return desktop.matches&&!motion.matches}
 function canMove(){return available()&&inView&&!document.hidden&&!hover&&!focused&&!userPaused&&!dialog.open&&rail.scrollWidth>rail.clientWidth+2}
 function render(){toggle.hidden=!available();toggle.textContent=userPaused?'继续巡游 ↗':'暂停巡游 Ⅱ';toggle.setAttribute('aria-pressed',String(userPaused));toggle.setAttribute('aria-label',userPaused?'继续画廊自动巡游':'暂停画廊自动巡游');rail.classList.toggle('gallery-cruise-enabled',available())}
 function sync(){render();if(canMove()&&!frame){last=0;position=rail.scrollLeft;frame=requestAnimationFrame(step)}else if(!canMove()&&frame){cancelAnimationFrame(frame);frame=0}}
-function step(now){frame=0;if(!canMove())return;const dt=last?Math.min(now-last,50):0;last=now;const end=rail.scrollWidth-rail.clientWidth;if(now>=holdUntil){position=Math.max(0,Math.min(end,position+dir*dt*.014));rail.scrollLeft=position;if(position<=0||position>=end){dir*=-1;holdUntil=now+1400}}frame=requestAnimationFrame(step)}
+function step(now){frame=0;if(!canMove())return;const dt=last?Math.min(now-last,50):0;last=now;const end=rail.scrollWidth-rail.clientWidth;if(now>=holdUntil){position=Math.max(0,Math.min(end,position+dir*dt*.032));rail.scrollLeft=position;if((dir<0&&position<=0)||(dir>0&&position>=end)){dir*=-1;holdUntil=now+650}}frame=requestAnimationFrame(step)}
 function manual(){userPaused=true;sync()}
 toggle.addEventListener('click',()=>{userPaused=!userPaused;sync()});
 gallery.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;sync()}});gallery.addEventListener('pointerleave',()=>{hover=false;sync()});
