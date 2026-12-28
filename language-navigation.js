@@ -1,0 +1,1 @@
+document.querySelectorAll('[data-language-select]').forEach(select=>select.addEventListener('change',()=>{const target=new URL(select.value,location.href);if(['#work','#method','#contact'].includes(location.hash)&&!location.pathname.includes('/projects/'))target.hash=location.hash;location.assign(target.href)}));
