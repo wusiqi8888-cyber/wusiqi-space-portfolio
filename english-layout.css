@@ -37,6 +37,8 @@ html[lang=en] .method-flow,html[lang=en] .method-routes{grid-template-columns:re
 .project-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin:0;padding:28px 0;border-bottom:1px solid var(--line)}.project-facts dt{font-size:12px;color:var(--muted);margin-bottom:8px}.project-facts dd{margin:0;font-size:14px;line-height:1.7}.story-acts,.history-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:28px 0}.story-acts article,.history-three article{border-top:1px solid var(--line);padding-top:20px}.story-acts h3,.history-three h3{font-size:20px}.history-three p{font-size:15px;line-height:1.8}.case-outcome{background:color-mix(in srgb,var(--paper) 94%,var(--accent,#355c46));padding-inline:20px}.installed-window{margin:35px 0 0;max-width:740px}.installed-window img{height:560px;object-fit:contain}.installed-window figcaption{font-size:13px;color:var(--muted);padding-top:12px}.experience-overlap{font-size:12px!important;color:var(--muted);margin:7px 0!important}.english-methods .approach-three{grid-template-columns:repeat(3,minmax(0,1fr))}@media(max-width:760px){.project-facts{grid-template-columns:1fr 1fr}.story-acts,.history-three,.english-methods .approach-three{grid-template-columns:1fr}.installed-window img{height:420px}}
 
 
+
+
 /* Contextual case evidence */
 .case-detail .english-case-hero{padding-block:64px;gap:6vw}
 .case-detail .project-facts{grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
